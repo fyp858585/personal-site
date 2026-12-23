@@ -10,6 +10,8 @@ services:
     volumes:
       # 静态个站 — 本地修改即时生效
       - ./site:/usr/share/nginx/html:ro
+      # 训练产物中转站 — 只读暴露宿主机 /srv/artifacts
+      - /srv/artifacts:/srv/artifacts:ro
     restart: unless-stopped
     networks:
       - portfolio-net
